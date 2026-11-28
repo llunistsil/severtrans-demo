@@ -1,0 +1,32 @@
+.nav__logo .company-logo { display:block; height:calc(var(--nav) - 10px); width:auto; }
+#top > section.intro, #top > section.process, #top > section#clients {
+  height:auto; min-height:0; overflow:visible; padding-block:clamp(56px,7vw,104px);
+}
+#top > section.intro { padding-top:calc(var(--nav) + clamp(32px,5vw,80px)); background:#ebefeb; }
+#top > .intro .intro-grid { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(32px,5vw,80px); align-items:center; }
+.intro h1 { font-size:clamp(40px,5.8vw,84px); }
+.offer-list { list-style:disc; padding-left:1.25em; margin:24px 0 32px; display:grid; gap:8px; font-size:clamp(17px,1.45vw,22px); }
+.offer-list li::marker { color:#597b67; }
+.warehouse-map { margin:0; background:#fff; overflow:hidden; border-radius:16px; }
+.warehouse-map iframe { display:block; width:100%; height:clamp(285px,32vw,480px); border:0; }
+.warehouse-map figcaption { padding:16px 20px; display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; }
+.process-list { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; list-style:none; padding:0; margin:40px 0 0; counter-reset:phase; }
+.process-list li { counter-increment:phase; border-top:1px solid var(--line); padding-top:16px; }
+.process-list li::before { content:counter(phase, decimal-leading-zero); display:block; margin-bottom:12px; font-variant-numeric:tabular-nums; color:var(--muted); }
+.process-list h3 { font-size:24px; margin-bottom:8px; }
+#clients .section-head p { max-width:62ch; margin-top:12px; }
+#max-dialog { margin:auto; width:min(440px,calc(100vw - 32px)); border:0; border-radius:18px; padding:32px; background:#f7f7f7; color:#0d2a1c; }
+#max-dialog::backdrop { background:rgb(13 42 28 / 60%); }
+#max-dialog form { float:right; }
+#max-dialog form button { width:40px; height:40px; font-size:28px; cursor:pointer; }
+#max-dialog h2 { font-size:30px; margin-bottom:16px; }
+.contact-number { display:block; font-size:26px; margin-top:16px; }
+#copy-status { font-size:14px; margin-block:8px; }
+@media (max-width:800px) {
+  #top > .intro .intro-grid { grid-template-columns:1fr; }
+  .process-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:550px) {
+  .process-list { grid-template-columns:1fr; gap:24px; }
+  .warehouse-map iframe { height:260px; }
+}
