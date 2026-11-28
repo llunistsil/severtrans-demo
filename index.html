@@ -30,7 +30,7 @@
   --display-tracking-xl: -0.04em;
 }
 </style>
-<link rel="stylesheet" href="assets/revision.css?v=46be2f74f3">
+<link rel="stylesheet" href="assets/revision.css?v=d919a25a60">
 </head>
 <body>
 
@@ -183,14 +183,22 @@
   <a class="btn btn--primary" href="#max-contact" data-max>Написать в MAX</a>
 </nav>
 
-<dialog id="max-dialog" aria-labelledby="max-title">
-  <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
-  <h2 id="max-title">Севертранс в MAX</h2>
-  <p>В разделе «Контакты» найдите нас по номеру телефона.</p>
+<dialog id="max-dialog" aria-labelledby="max-title" aria-describedby="max-instructions">
+  <div class="dialog-heading">
+    <h2 id="max-title" tabindex="-1" autofocus>Севертранс в&nbsp;MAX</h2>
+    <form method="dialog">
+      <button class="dialog-close" type="submit" aria-label="Закрыть окно">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m4.5 4.5 11 11m0-11-11 11"/></svg>
+      </button>
+    </form>
+  </div>
+  <p id="max-instructions">В разделе «Контакты» найдите нас по номеру телефона.</p>
   <strong class="contact-number">+7 931 964-62-31</strong>
-  <button type="button" id="copy-number" class="btn btn--secondary">Скопировать номер</button>
+  <div class="dialog-actions">
+    <button type="button" id="copy-number" class="btn btn--secondary">Скопировать номер</button>
+    <a class="btn btn--primary" href="https://web.max.ru/" target="_blank" rel="noopener">Открыть MAX</a>
+  </div>
   <p id="copy-status" role="status"></p>
-  <a class="btn btn--primary" href="https://web.max.ru/" target="_blank" rel="noopener">Открыть MAX</a>
 </dialog>
 <script src="assets/max-contact.js" defer></script>
 <script type="module" src="assets/system.js"></script>
